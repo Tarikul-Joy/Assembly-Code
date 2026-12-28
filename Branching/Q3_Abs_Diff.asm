@@ -1,0 +1,28 @@
+.MODEL SMALL
+.STACK 100H
+
+.DATA
+
+.CODE
+MAIN PROC
+
+    MOV AX, @DATA
+    MOV DS, AX
+
+    CMP AX, BX
+    JGE FIRST
+
+    MOV CX, BX
+    SUB CX, AX
+    JMP EXIT
+
+FIRST:
+    MOV CX, AX
+    SUB CX, BX
+
+EXIT:
+    MOV AH, 4CH
+    INT 21H
+
+MAIN ENDP
+END MAIN
