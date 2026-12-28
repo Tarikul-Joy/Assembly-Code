@@ -1,0 +1,46 @@
+.MODEL SMALL
+.STACK 100H
+
+.DATA
+
+.CODE
+MAIN PROC
+
+    MOV AX, @DATA
+    MOV DS, AX
+
+    CMP AL, 80
+    JAE GRADE_A
+
+    CMP AL, 60
+    JAE GRADE_B
+
+    CMP AL, 40
+    JAE GRADE_C
+
+    JMP GRADE_F
+
+GRADE_A:
+    MOV DL, 'A'
+    JMP PRINT
+
+GRADE_B:
+    MOV DL, 'B'
+    JMP PRINT
+
+GRADE_C:
+    MOV DL, 'C'
+    JMP PRINT
+
+GRADE_F:
+    MOV DL, 'F'
+
+PRINT:
+    MOV AH, 2
+    INT 21H
+
+    MOV AH, 4CH
+    INT 21H
+
+MAIN ENDP
+END MAIN
